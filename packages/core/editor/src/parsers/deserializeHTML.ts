@@ -23,6 +23,7 @@ const MARKS_NODE_NAME_MATCHERS_MAP: Record<string, MarkMatcher> = {
   I: { type: 'italic' },
   U: { type: 'underline' },
   S: { type: 'strike' },
+  DEL: { type: 'strike' },
   CODE: { type: 'code' },
   EM: { type: 'italic' },
   MARK: {
