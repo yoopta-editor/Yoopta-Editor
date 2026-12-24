@@ -217,6 +217,32 @@ describe('deserializeHTML', () => {
       expect(result[0].value[0].children).toEqual([{ text: 'Strikethrough text', strike: true }]);
     });
 
+    it('should preserve deleted text as strikethrough without marking adjacent text', () => {
+      const editor = createMockEditor();
+      const html = createHTML('<p>Before <del>deleted</del> after</p>');
+
+      const result = deserializeHTML(editor, html);
+
+      expect(result).toHaveLength(1);
+      expect(result[0].value[0].children).toEqual([
+        { text: 'Before ' },
+        { text: 'deleted', strike: true },
+        { text: ' after' },
+      ]);
+    });
+
+    it('should preserve nested marks inside deleted text', () => {
+      const editor = createMockEditor();
+      const html = createHTML('<p><del><strong>Deleted and bold</strong></del></p>');
+
+      const result = deserializeHTML(editor, html);
+
+      expect(result).toHaveLength(1);
+      expect(result[0].value[0].children).toEqual([
+        { text: 'Deleted and bold', bold: true, strike: true },
+      ]);
+    });
+
     it('should deserialize code text', () => {
       const editor = createMockEditor();
       const html = createHTML('<p><code>Code text</code></p>');
